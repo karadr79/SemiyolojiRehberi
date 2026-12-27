@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semiyoloji Rehberi · Dönem 4</title>
 <meta name="theme-color" content="#F9F9F9" id="tc">
@@ -678,7 +678,7 @@ const getRec = id => RECS.find(r => r.id === id);
 function newRec(){
   const last = RECS[0];
   const r = { id: 'r' + Date.now().toString(36), created: Date.now(), updated: Date.now(),
-    f: { tarih: new Date().toISOString().slice(0,10) }, ros: {}, rosn: {} };
+    f: { tarih: new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10) }, ros: {}, rosn: {} };
   if (last) ['ogr','ogrno','sorumlu','servis'].forEach(k => { if (last.f[k]) r.f[k] = last.f[k]; });
   RECS.unshift(r); saveRecs(); return r;
 }
